@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Goda Design</title>
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial,sans-serif;
+    }
+
+    :root{
+      --primary:#2563eb;
+      --primary-dark:#1d4ed8;
+      --dark:#0f172a;
+      --text:#1e293b;
+      --muted:#64748b;
+      --light:#f8fbff;
+      --white:#ffffff;
+      --border:#e2e8f0;
+      --shadow:0 12px 30px rgba(15,23,42,.08);
+      --shadow-hover:0 20px 40px rgba(15,23,42,.12);
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#f4f7fb;
+      color:var(--text);
+      line-height:1.7;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    img{
+      max-width:100%;
+      display:block;
+    }
+
+    .container{
+      width:90%;
+      max-width:1200px;
+      margin:auto;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:38px;
+      margin-bottom:12px;
+      color:var(--dark);
+    }
+
+    .section-desc{
+      text-align:center;
+      color:var(--muted);
+      max-width:760px;
+      margin:0 auto 42px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:14px 24px;
+      border-radius:12px;
+      font-weight:bold;
+      transition:.3s;
+      border:none;
+      cursor:pointer;
+    }
+
+    .btn-primary{
+      background:var(--white);
+      color:var(--primary-dark);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-3px);
+      box-shadow:0 12px 25px rgba(0,0,0,.18);
+    }
+
+    .btn-secondary{
+      color:var(--white);
+      border:1px solid rgba(255,255,255,.45);
+      background:transparent;
+    }
+
+    .btn-secondary:hover{
+      background:rgba(255,255,255,.08);
+    }
+
+    .btn-blue{
+      background:var(--primary);
+      color:var(--white);
+    }
+
+    .btn-blue:hover{
+      background:var(--primary-dark);
+      transform:translateY(-2px);
+    }
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      backdrop-filter:blur(10px);
+      background:rgba(15,23,42,.9);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+
+    .topbar .inner{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:16px 0;
+      gap:15px;
+      flex-wrap:wrap;
+    }
+
+    .logo{
+      color:#fff;
+      font-size:28px;
+      font-weight:bold;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:18px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .nav-links a{
+      color:#fff;
+      opacity:.92;
+      transition:.3s;
+      font-size:15px;
+    }
+
+    .nav-links a:hover{
+      opacity:1;
+      transform:translateY(-2px);
+    }
+
+    .nav-order{
+      background:var(--primary);
+      padding:10px 16px;
+      border-radius:10px;
+    }
+
+    .nav-order:hover{
+      background:var(--primary-dark);
+      transform:none;
+    }
+
+    .menu-toggle{
+      display:none;
+      background:transparent;
+      color:white;
+      border:1px solid rgba(255,255,255,.25);
+      padding:8px 14px;
+      border-radius:10px;
+      font-size:22px;
+      cursor:pointer;
+    }
+
+    header{
+      min-height:100vh;
+      color:white;
+      position:relative;
+      overflow:hidden;
+      background:
+        linear-gradient(rgba(15,23,42,.82), rgba(37,99,235,.74)),
+        url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    }
+
+    .hero{
+      min-height:calc(100vh - 80px);
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:30px;
+      align-items:center;
+      padding:40px 0 60px;
+    }
+
+    .hero-text{
+      animation:fadeUp 1s ease;
+    }
+
+    .hero-badge{
+      display:inline-block;
+      background:rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.18);
+      color:#fff;
+      padding:8px 14px;
+      border-radius:999px;
+      margin-bottom:18px;
+      font-size:14px;
+    }
+
+    .hero-text h1{
+      font-size:56px;
+      line-height:1.25;
+      margin-bottom:18px;
+    }
+
+    .hero-text p{
+      font-size:18px;
+      max-width:650px;
+      margin-bottom:28px;
+      opacity:.95;
+    }
+
+    .hero-buttons{
+      display:flex;
+      gap:15px;
+      flex-wrap:wrap;
+      margin-bottom:24px;
+    }
+
+    .hero-stats{
+      display:flex;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+
+    .stat{
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.16);
+      padding:14px 18px;
+      border-radius:16px;
+      min-width:140px;
+    }
+
+    .stat strong{
+      display:block;
+      font-size:22px;
+      margin-bottom:4px;
+    }
+
+    .hero-card{
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.18);
+      backdrop-filter:blur(8px);
+      border-radius:24px;
+      padding:28px;
+      animation:floatCard 3s ease-in-out infinite;
+      box-shadow:0 15px 35px rgba(0,0,0,.15);
+    }
+
+    .hero-card h3{
+      font-size:24px;
+      margin-bottom:14px;
+    }
+
+    .hero-card .mini-list{
+      display:grid;
+      gap:12px;
+      margin-top:12px;
+    }
+
+    .mini-item{
+      background:rgba(255,255,255,.08);
+      border-radius:14px;
+      padding:14px;
+    }
+
+    section{
+      padding:85px 0;
+    }
+
+    .features{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:22px;
+    }
+
+    .feature-card,
+    .card,
+    .project,
+    .price-card,
+    .testimonial,
+    .faq-item,
+    .contact-form{
+      background:var(--white);
+      border:1px solid var(--border);
+      border-radius:22px;
+      box-shadow:var(--shadow);
+      transition:.35s;
+    }
+
+    .feature-card:hover,
+    .card:hover,
+    .project:hover,
+    .price-card:hover,
+    .testimonial:hover,
+    .faq-item:hover{
+      transform:translateY(-8px);
+      box-shadow:var(--shadow-hover);
+    }
+
+    .feature-card{
+      padding:26px 22px;
+    }
+
+    .feature-card .icon{
+      font-size:30px;
+      margin-bottom:14px;
+    }
+
+    .feature-card h3{
+      margin-bottom:10px;
+      color:var(--dark);
+      font-size:20px;
+    }
+
+    .feature-card p{
+      color:var(--muted);
+      font-size:15px;
+    }
+
+    .services{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+      gap:22px;
+    }
+
+    .card{
+      padding:28px 22px;
+    }
+
+    .card .icon{
+      font-size:34px;
+      margin-bottom:14px;
+    }
+
+    .card h3{
+      margin-bottom:10px;
+      font-size:20px;
+      color:var(--dark);
+    }
+
+    .card p{
+      color:var(--muted);
+      font-size:15px;
+    }
+
+    .projects{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:24px;
+    }
+
+    .project{
+      overflow:hidden;
+    }
+
+    .project-image{
+      height:220px;
+      overflow:hidden;
+    }
+
+    .project-image img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:.4s;
+    }
+
+    .project:hover .project-image img{
+      transform:scale(1.06);
+    }
+
+    .project-content{
+      padding:22px;
+    }
+
+    .project-content h3{
+      margin-bottom:10px;
+      font-size:22px;
+      color:var(--dark);
+    }
+
+    .project-content p{
+      color:var(--muted);
+      margin-bottom:16px;
+      font-size:15px;
+    }
+
+    .project-actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .project-link{
+      display:inline-block;
+      color:var(--primary);
+      font-weight:bold;
+    }
+
+    .project-btn{
+      display:inline-block;
+      background:var(--primary);
+      color:white;
+      padding:10px 16px;
+      border-radius:10px;
+      font-weight:bold;
+      font-size:14px;
+    }
+
+    .project-btn:hover{
+      background:var(--primary-dark);
+    }
+
+    .pricing{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:24px;
+    }
+
+    .price-card{
+      padding:30px 24px;
+      text-align:center;
+    }
+
+    .price-card.featured{
+      background:linear-gradient(135deg,var(--dark),var(--primary-dark));
+      color:white;
+      transform:scale(1.03);
+      border:none;
+    }
+
+    .price-card h3{
+      font-size:24px;
+      margin-bottom:10px;
+    }
+
+    .price{
+      font-size:36px;
+      font-weight:bold;
+      margin:16px 0;
+    }
+
+    .price-note{
+      font-size:14px;
+      opacity:.9;
+    }
+
+    .price-card ul{
+      list-style:none;
+      margin:22px 0;
+      padding:0;
+    }
+
+    .price-card li{
+      margin:10px 0;
+    }
+
+    .about-box{
+      background:var(--white);
+      border-radius:24px;
+      padding:36px;
+      box-shadow:var(--shadow);
+      max-width:900px;
+      margin:auto;
+      text-align:center;
+      border:1px solid var(--border);
+    }
+
+    .about-box p{
+      color:#475569;
+      font-size:17px;
+    }
+
+    .testimonials{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:24px;
+    }
+
+    .testimonial{
+      padding:24px;
+    }
+
+    .testimonial p{
+      color:var(--muted);
+      margin-bottom:16px;
+    }
+
+    .testimonial strong{
+      display:block;
+      color:var(--dark);
+    }
+
+    .testimonial span{
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .faq{
+      display:grid;
+      gap:18px;
+      max-width:900px;
+      margin:auto;
+    }
+
+    .faq-item{
+      padding:22px;
+    }
+
+    .faq-item h3{
+      margin-bottom:8px;
+      color:var(--dark);
+      font-size:19px;
+    }
+
+    .faq-item p{
+      color:var(--muted);
+    }
+
+    .contact-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:28px;
+      align-items:start;
+    }
+
+    .contact-info{
+      background:linear-gradient(135deg,var(--dark),var(--primary-dark));
+      color:white;
+      padding:35px;
+      border-radius:24px;
+      box-shadow:0 20px 45px rgba(29,78,216,.18);
+    }
+
+    .contact-info h2{
+      font-size:32px;
+      margin-bottom:14px;
+    }
+
+    .contact-info p{
+      margin-bottom:12px;
+      opacity:.95;
+    }
+
+    .contact-form{
+      padding:30px;
+    }
+
+    .contact-form form{
+      display:grid;
+      gap:14px;
+    }
+
+    input, textarea, select{
+      width:100%;
+      padding:14px;
+      border:1px solid #dbe2ea;
+      border-radius:12px;
+      font-size:15px;
+      outline:none;
+      background:#fff;
+    }
+
+    input:focus, textarea:focus, select:focus{
+      border-color:var(--primary);
+    }
+
+    textarea{
+      min-height:130px;
+      resize:vertical;
+    }
+
+    .submit-btn{
+      background:var(--primary);
+      color:white;
+    }
+
+    .submit-btn:hover{
+      background:var(--primary-dark);
+    }
+
+    .cta-band{
+      background:linear-gradient(135deg,var(--dark),var(--primary-dark));
+      color:white;
+      padding:38px;
+      border-radius:28px;
+      text-align:center;
+      box-shadow:0 20px 45px rgba(29,78,216,.18);
+    }
+
+    .cta-band h2{
+      font-size:34px;
+      margin-bottom:12px;
+    }
+
+    .cta-band p{
+      margin-bottom:20px;
+      opacity:.95;
+    }
+
+    .whatsapp-fixed{
+      position:fixed;
+      left:20px;
+      bottom:20px;
+      background:#25d366;
+      color:white;
+      width:58px;
+      height:58px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:28px;
+      box-shadow:0 10px 25px rgba(0,0,0,.2);
+      z-index:999;
+      transition:.3s;
+    }
+
+    .whatsapp-fixed:hover{
+      transform:scale(1.08);
+    }
+
+    .back-to-top{
+      position:fixed;
+      right:20px;
+      bottom:20px;
+      width:50px;
+      height:50px;
+      border:none;
+      border-radius:50%;
+      background:#2563eb;
+      color:white;
+      font-size:22px;
+      cursor:pointer;
+      box-shadow:0 10px 25px rgba(0,0,0,.18);
+      display:none;
+      z-index:998;
+      transition:.3s;
+    }
+
+    .back-to-top:hover{
+      background:#1d4ed8;
+      transform:translateY(-3px);
+    }
+
+    .reveal{
+      opacity:0;
+      transform:translateY(30px);
+      transition:all .7s ease;
+    }
+
+    .reveal.active{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    footer{
+      background:var(--dark);
+      color:white;
+      padding:24px 0;
+      margin-top:40px;
+    }
+
+    .footer-inner{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:15px;
+      flex-wrap:wrap;
+    }
+
+    .footer-links{
+      display:flex;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(30px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes floatCard{
+      0%,100%{
+        transform:translateY(0);
+      }
+      50%{
+        transform:translateY(-8px);
+      }
+    }
+
+    @media (max-width: 950px){
+      .hero,
+      .contact-grid{
+        grid-template-columns:1fr;
+      }
+
+      .hero-text h1{
+        font-size:40px;
+      }
+
+      .section-title{
+        font-size:30px;
+      }
+
+      .menu-toggle{
+        display:block;
+      }
+
+      .nav-links{
+        display:none;
+        width:100%;
+        flex-direction:column;
+        background:rgba(15,23,42,.98);
+        padding:16px;
+        border-radius:16px;
+        margin-top:10px;
+      }
+
+      .nav-links.show{
+        display:flex;
+      }
+
+      .nav-links a{
+        width:100%;
+        text-align:center;
+        padding:10px 0;
+      }
+
+      .nav-order{
+        display:block;
+        width:100%;
+        text-align:center;
+      }
+
+      .topbar .inner,
+      .footer-inner{
+        justify-content:center;
+        text-align:center;
+      }
+
+      .back-to-top{
+        right:16px;
+        bottom:85px;
+      }
+
+      .whatsapp-fixed{
+        left:16px;
+        bottom:16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container inner">
+      <div class="logo">Goda Design</div>
+
+      <button class="menu-toggle" id="menuToggle">☰</button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#home">الرئيسية</a>
+        <a href="#features">المميزات</a>
+        <a href="#services">الخدمات</a>
+        <a href="#projects">الأعمال</a>
+        <a href="#pricing">الأسعار</a>
+        <a href="#testimonials">آراء العملاء</a>
+        <a href="#faq">الأسئلة</a>
+        <a href="#contact">تواصل</a>
+        <a class="nav-order" href="order.html">اطلب خدمة</a>
+      </div>
+    </div>
+  </div>
+
+  <header id="home">
+    <div class="container">
+      <div class="hero">
+        <div class="hero-text">
+          <div class="hero-badge">مصمم مواقع للعيادات والشركات والمشاريع</div>
+          <h1>أصمم مواقع احترافية تساعد نشاطك يظهر بشكل قوي ويكسب ثقة العملاء</h1>
+          <p>
+            أنا عبدالرحمن من Goda Design، أقدّم تصميم مواقع عصرية للعيادات والشركات
+            والمشاريع الصغيرة بشكل مرتب وسريع واحترافي، مع صفحات تعرض خدماتك بشكل واضح وجذاب.
+          </p>
+
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="#projects">شاهد أعمالي</a>
+            <a class="btn btn-secondary" href="order.html">اطلب خدمة</a>
+            <a class="btn btn-secondary" href="https://wa.me/966554505243" target="_blank">تواصل واتساب</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>+3</strong>
+              <span>نماذج جاهزة</span>
+            </div>
+            <div class="stat">
+              <strong>24h</strong>
+              <span>رد سريع</span>
+            </div>
+            <div class="stat">
+              <strong>100%</strong>
+              <span>متوافق مع الجوال</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <h3>ماذا ستحصل؟</h3>
+          <div class="mini-list">
+            <div class="mini-item">واجهة عصرية تناسب نشاطك التجاري أو الطبي</div>
+            <div class="mini-item">موقع متوافق مع الجوال والكمبيوتر</div>
+            <div class="mini-item">أزرار تواصل وحجز واضحة وسريعة</div>
+            <div class="mini-item">عرض احترافي للخدمات والمشاريع</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="features">
+    <div class="container">
+      <h2 class="section-title">ليه موقعي يفرق مع العميل؟</h2>
+      <p class="section-desc">
+        لأن العميل لا يبحث فقط عن شكل جميل، لكنه يريد موقعًا واضحًا وسهلًا ويعطي انطباعًا قويًا من أول زيارة.
+      </p>
+
+      <div class="features">
+        <div class="feature-card">
+          <div class="icon">⚡</div>
+          <h3>سرعة ووضوح</h3>
+          <p>الموقع يعرض الخدمة والبيانات الأساسية بشكل مباشر وسهل.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon">📱</div>
+          <h3>متوافق مع الجوال</h3>
+          <p>يظهر بشكل ممتاز على الموبايل لأن أغلب العملاء يفتحون المواقع من الهاتف.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon">🎯</div>
+          <h3>موجه للبيع</h3>
+          <p>الأزرار والأقسام مرتبة بحيث تشجع العميل على التواصل والحجز.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon">✨</div>
+          <h3>انطباع احترافي</h3>
+          <p>يعطي للنشاط أو العيادة صورة أقوى أمام الزوار والعملاء.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title">الخدمات</h2>
+      <p class="section-desc">
+        أساعدك في بناء حضور قوي على الإنترنت من خلال تصميم مواقع تعريفية وصفحات هبوط بشكل احترافي.
+      </p>
+
+      <div class="services">
+        <div class="card">
+          <div class="icon">💼</div>
+          <h3>مواقع للشركات</h3>
+          <p>تصميم مواقع تعريفية أنيقة للشركات والأنشطة التجارية والخدمات.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">🏥</div>
+          <h3>مواقع طبية</h3>
+          <p>تصميم مواقع للعيادات والمجمعات الطبية مع عرض الأطباء والخدمات.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">🚀</div>
+          <h3>Landing Pages</h3>
+          <p>صفحات هبوط سريعة وجذابة للإعلانات والعروض والخدمات.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">🛠️</div>
+          <h3>تطوير وتحسين</h3>
+          <p>تعديل شكل المواقع وتحسين ترتيب الأقسام والأزرار والمحتوى.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">أعمالي</h2>
+      <p class="section-desc">
+        نماذج توضح مستوى التصميم وطريقة عرض المشاريع بشكل احترافي.
+      </p>
+
+      <div class="projects">
+        <div class="project">
+          <div class="project-image">
+            <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=80" alt="موقع مجمع طبي">
+          </div>
+          <div class="project-content">
+            <h3>موقع مجمع طبي</h3>
+            <p>تصميم موقع حديث لمجمع طبي مع عرض الخدمات والأطباء ووسائل التواصل.</p>
+            <div class="project-actions">
+              <a class="project-link" href="#">قريبًا</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project">
+          <div class="project-image">
+            <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1200&q=80" alt="موقع عيادة أسنان">
+          </div>
+          <div class="project-content">
+            <h3>موقع عيادة أسنان</h3>
+            <p>موقع كامل لعيادة أسنان مع قسم أطباء وحجز موعد وتواصل عبر واتساب.</p>
+            <div class="project-actions">
+              <a class="project-link" href="project-dental.html">تفاصيل المشروع</a>
+              <a class="project-btn" href="https://super-frangollo-25817b.netlify.app/" target="_blank">فتح الموقع</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project">
+          <div class="project-image">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80" alt="موقع مطعم">
+          </div>
+          <div class="project-content">
+            <h3>موقع مطعم</h3>
+            <p>صفحة هبوط أنيقة لمطعم تعرض المنيو والعروض ووسائل التواصل.</p>
+            <div class="project-actions">
+              <div class="project">
+  <div class="project-image">
+    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80" alt="موقع مطعم">
+  </div>
+  <div class="project-content">
+    <h3>موقع مطعم</h3>
+    <p>صفحة احترافية لمطعم تعرض المنيو والعروض ووسائل التواصل بشكل جذاب.</p>
+    <div class="project-actions">
+      <a class="project-link" href="project-restaurant.html">تفاصيل المشروع</a>
+      <a class="project-btn" href="project-restaurant.html">عرض الصفحة</a>
+    </div>
+  </div>
+</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+      <h2 class="section-title">الأسعار</h2>
+      <p class="section-desc">
+        باقات بسيطة ومناسبة للبداية، ويمكن تعديلها حسب نوع المشروع.
+      </p>
+
+      <div class="pricing">
+        <div class="price-card">
+          <h3>الباقة البسيطة</h3>
+          <div class="price">500 ريال</div>
+          <div class="price-note">للمشاريع الصغيرة والبدايات</div>
+          <ul>
+            <li>صفحة تعريفية</li>
+            <li>تصميم متجاوب</li>
+            <li>زر واتساب</li>
+            <li>تعديلات بسيطة</li>
+          </ul>
+          <a class="btn btn-blue" href="order.html">اطلب الآن</a>
+        </div>
+
+        <div class="price-card featured">
+          <h3>الباقة المتوسطة</h3>
+          <div class="price">900 ريال</div>
+          <div class="price-note">الأفضل للعيادات والشركات</div>
+          <ul>
+            <li>عدة أقسام احترافية</li>
+            <li>عرض خدمات ومشاريع</li>
+            <li>تصميم أقوى</li>
+            <li>أزرار تواصل وحجز</li>
+          </ul>
+          <a class="btn btn-primary" href="order.html">اطلب الآن</a>
+        </div>
+
+        <div class="price-card">
+          <h3>الباقة المتقدمة</h3>
+          <div class="price">1500 ريال</div>
+          <div class="price-note">للمشاريع التي تحتاج تخصيصًا أكبر</div>
+          <ul>
+            <li>موقع كامل متعدد الأقسام</li>
+            <li>صفحات داخلية</li>
+            <li>تخصيص أكبر</li>
+            <li>دعم وتعديلات أكثر</li>
+          </ul>
+          <a class="btn btn-blue" href="order.html">اطلب الآن</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">من أنا</h2>
+      <div class="about-box">
+        <p>
+          أنا عبدالرحمن، أعمل على تصميم مواقع بسيطة وأنيقة تساعد أصحاب المشاريع والعيادات
+          في الظهور بشكل احترافي أمام عملائهم. هدفي أن أقدم شغلًا واضحًا ومرتبًا وسهل العرض والتطوير،
+          ويعطي انطباعًا قويًا من أول نظرة.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials">
+    <div class="container">
+      <h2 class="section-title">آراء العملاء</h2>
+      <p class="section-desc">
+        يمكنك الآن استخدام هذه الآراء كنماذج مؤقتة إلى أن تضيف آراء حقيقية لاحقًا.
+      </p>
+
+      <div class="testimonials">
+        <div class="testimonial">
+          <p>التصميم كان مرتب جدًا وسهل، والعميل فهم الخدمة بسرعة من أول زيارة للموقع.</p>
+          <strong>أحمد</strong>
+          <span>صاحب مشروع</span>
+        </div>
+
+        <div class="testimonial">
+          <p>أعجبني إن الموقع واضح على الجوال وسهل التواصل من خلاله عبر واتساب.</p>
+          <strong>سارة</strong>
+          <span>إدارة عيادة</span>
+        </div>
+
+        <div class="testimonial">
+          <p>الشكل احترافي وبسيط في نفس الوقت، وده ساعدنا نعرض خدماتنا بشكل أفضل.</p>
+          <strong>محمد</strong>
+          <span>نشاط تجاري</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <h2 class="section-title">الأسئلة الشائعة</h2>
+      <p class="section-desc">
+        أسئلة متكررة ممكن العميل يسألها قبل طلب الموقع.
+      </p>
+
+      <div class="faq">
+        <div class="faq-item">
+          <h3>كم مدة تنفيذ الموقع؟</h3>
+          <p>على حسب حجم المشروع، لكن غالبًا المواقع البسيطة تأخذ من يومين إلى عدة أيام.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>هل الموقع يشتغل على الجوال؟</h3>
+          <p>نعم، كل المواقع مصممة لتكون متوافقة مع الجوال والكمبيوتر.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>هل يمكن التعديل بعد التسليم؟</h3>
+          <p>نعم، يوجد تعديلات حسب الباقة المتفق عليها.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>هل يمكن إضافة واتساب أو نموذج حجز؟</h3>
+          <p>نعم، يمكن إضافة أزرار واتساب ونماذج طلب أو حجز بسهولة.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="cta-band">
+        <h2>جاهز تبدأ موقعك؟</h2>
+        <p>خليني أساعدك تعمل موقع مرتب واحترافي يعرض شغلك بشكل قوي.</p>
+        <a class="btn btn-primary" href="order.html">ابدأ الآن</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h2>تواصل معي</h2>
+          <p>جاهز أساعدك في تنفيذ موقع احترافي لنشاطك أو عيادتك.</p>
+          <p>واتساب: +966554505243</p>
+          <p>المكان: السعودية</p>
+          <p>الرد سريع على الاستفسارات والطلبات.</p>
+        </div>
+
+        <div class="contact-form">
+          <form onsubmit="sendToWhatsApp(event)">
+            <input type="text" id="name" placeholder="اسمك" required>
+            <input type="text" id="business" placeholder="اسم النشاط أو العيادة" required>
+            <select id="service" required>
+              <option value="">اختر الخدمة</option>
+              <option>موقع شركة</option>
+              <option>موقع عيادة</option>
+              <option>Landing Page</option>
+              <option>تعديل موقع</option>
+            </select>
+            <textarea id="details" placeholder="اكتب تفاصيل طلبك"></textarea>
+            <button class="btn submit-btn" type="submit">إرسال الطلب على واتساب</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <a class="whatsapp-fixed" href="https://wa.me/966554505243" target="_blank">💬</a>
+
+  <button id="backToTop" class="back-to-top">↑</button>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 Goda Design - All Rights Reserved</div>
+      <div class="footer-links">
+        <a href="#home">الرئيسية</a>
+        <a href="#projects">الأعمال</a>
+        <a href="#pricing">الأسعار</a>
+        <a href="order.html">اطلب خدمة</a>
+        <a href="#contact">تواصل</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function sendToWhatsApp(event){
+      event.preventDefault();
+
+      const name = document.getElementById('name').value;
+      const business = document.getElementById('business').value;
+      const service = document.getElementById('service').value;
+      const details = document.getElementById('details').value;
+
+      const message =
+        "مرحبًا، أريد تنفيذ موقع.%0A" +
+        "الاسم: " + name + "%0A" +
+        "النشاط: " + business + "%0A" +
+        "الخدمة: " + service + "%0A" +
+        "التفاصيل: " + details;
+
+      window.open("https://wa.me/966554505243?text=" + message, "_blank");
+    }
+
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    const backToTop = document.getElementById('backToTop');
+
+    menuToggle.addEventListener('click', function(){
+      navLinks.classList.toggle('show');
+    });
+
+    window.addEventListener('scroll', function(){
+      if(window.scrollY > 300){
+        backToTop.style.display = 'flex';
+      } else {
+        backToTop.style.display = 'none';
+      }
+    });
+
+    backToTop.addEventListener('click', function(){
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+
+    const sections = document.querySelectorAll('section, .hero, .about-box, .cta-band, .contact-form, .contact-info, .project, .card, .feature-card, .price-card, .testimonial, .faq-item');
+
+    sections.forEach((item) => {
+      item.classList.add('reveal');
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('active');
+        }
+      });
+    }, {
+      threshold: 0.15
+    });
+
+    sections.forEach((item) => {
+      observer.observe(item);
+    });
+  </script>
+
+</body>
+</html>
